@@ -37,11 +37,11 @@ As a taskboard user, I want to create a task with a title and an optional due da
 
 ## Non-goals
 
-- Authentication, users and ownership of tasks: everyone who reaches the website or the API sees and creates all tasks (see open question).
+- Authentication, users and ownership of tasks: anyone who can open the website (or reach the API) sees and creates all tasks without logging in; authentication comes with a later spec (decided 2026-12-13).
 - Editing, completing or deleting tasks, in the API or in the website.
 - Filtering, search, sorting options and pagination of the list.
 - Further task fields (description, status, priority, tags).
-- Carrying over tasks that the in-memory API holds at the moment of the switch.
+- Carrying over tasks that the in-memory API holds at the moment of the switch: they are discarded as test data, with no migration (decided 2026-12-13).
 - Backups and restore of the database; a later spec decides them.
 - Reaching staging or prod: the components run in dev today; promotion is separate and this spec does not restrict it.
 
@@ -64,8 +64,8 @@ As a taskboard user, I want to create a task with a title and an optional due da
 
 ## Open questions
 
-- May anyone who can open the website see and create all tasks without logging in, as the API already allows today? (suggested: yes, no authentication in this slice, a later spec adds it; affects AC-001.5, AC-001.7, Non-goals)
-- Tasks currently held in memory by the running API in dev are lost at the switch to the database and not migrated. Is that acceptable? (suggested: yes, discard them, they are test data; affects Non-goals)
+- ~~May anyone who can open the website see and create all tasks without logging in, as the API already allows today? (suggested: yes, no authentication in this slice, a later spec adds it; affects AC-001.5, AC-001.7, Non-goals)~~ Answered 2026-12-13: yes, no login in this slice; authentication is a later spec; listed under Non-goals.
+- ~~Tasks currently held in memory by the running API in dev are lost at the switch to the database and not migrated. Is that acceptable? (suggested: yes, discard them, they are test data; affects Non-goals)~~ Answered 2026-12-13: yes, they are discarded as test data, no migration; listed under Non-goals.
 
 <!-- Priority levels (spec 196) for the product-manager's PRIORITY line: P0 an outage, data loss, a security problem, or something that blocks all other work; P1 a normal bug or feature; the fallback when nothing signals urgency; P2 cosmetic, a convenience, or something with an easy workaround. A reason is "P<n>: <phrase>", one of: P0: outage, data loss, security problem, blocks all other work; P1: normal bug or feature; P2: cosmetic, convenience, easy workaround. -->
 
@@ -73,3 +73,4 @@ As a taskboard user, I want to create a task with a title and an optional due da
 
 - 2026-12-13 created
 - 2026-12-13 priority P1 proposed: P1: normal bug or feature
+- 2026-12-13 amended: open questions answered (no login in this slice; in-memory tasks discarded, no migration), folded into Non-goals
