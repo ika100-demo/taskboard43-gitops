@@ -1,7 +1,7 @@
 ---
 spec_id: 001-persistent-tasks-in-postgres-with-web
 title: Persistent tasks in Postgres with web task list and create
-status: draft
+status: approved
 priority: P1
 shape: gitops-app
 ---
@@ -74,3 +74,4 @@ As a taskboard user, I want to create a task with a title and an optional due da
 - 2026-12-13 created
 - 2026-12-13 priority P1 proposed: P1: normal bug or feature
 - 2026-12-13 amended: open questions answered (no login in this slice; in-memory tasks discarded, no migration), folded into Non-goals
+- 2026-12-13 approved
