@@ -1,0 +1,10 @@
+# Written by `cplat resource restore` (spec 117). render.py reads it; do not edit it by hand.
+next: 2
+clusters:
+- name: taskboard43-postgres
+  role: active
+- name: taskboard43-postgres-g1
+  role: restored
+  from:
+    server: taskboard43-postgres
+    to: latest
